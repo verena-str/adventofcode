@@ -1,0 +1,46 @@
+## 01.12
+
+Find the name of the reindeer who has NOT checked in today
+
+Select name
+from reindeer 
+WHERE id not in(
+select reindeer_id 
+from checkins 
+where checkin_date='2026-12-01')
+
+## 02.12
+
+Find the name of the elf who worked in the stable on the same days as Blitzen the most times.
+
+SELECT elf_id, COUNT(*) AS arbeitstage
+FROM elf_checkins
+GROUP BY elf_id
+
+## 03.12
+
+Find the location that Blitzen has visited the most times.
+
+select location, count(*) as haufig from locations_visited
+where reindeer_id = '8'
+GROUP BY location
+ORDER BY haufig DESC
+
+## 04.12
+
+Decode Blitzen's secret message by extracting the first letter of each of Blitzen's words (in order) and concatenating them together.
+
+Select SUBSTR(word , 1, 1) AS anfangsbuchstabe
+from clearing_messages 
+where reindeer_id is '8'
+ORDER BY word_position 
+
+## 05.12
+
+How many days had an average temperature above 0 (the snowman's melting point)?
+
+select reading_date , AVG(temp_celsius) as temp
+from temperature_readings 
+group by reading_date 
+HAVING AVG(temp_celsius) > 0
+order by reading_date 

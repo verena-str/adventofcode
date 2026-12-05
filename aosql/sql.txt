@@ -1,0 +1,30 @@
+1. Day
+
+Find the name of the reindeer who has NOT checked in today
+
+Select name
+from reindeer 
+WHERE id not in(
+select reindeer_id 
+from checkins 
+where checkin_date='2026-12-01')
+
+2. Day
+
+SELECT elf_id, COUNT(*) AS arbeitstage
+FROM elf_checkins
+GROUP BY elf_id
+
+3. Day
+
+select location, count(*) as haufig from locations_visited
+where reindeer_id = '8'
+GROUP BY location
+ORDER BY haufig DESC
+
+4. Day
+
+Select SUBSTR(word , 1, 1) AS anfangsbuchstabe
+from clearing_messages 
+where reindeer_id is '8'
+ORDER BY word_position 
