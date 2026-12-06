@@ -1,27 +1,23 @@
 class Aoc:
     counter=0
-    b0=False
+    bo=False
     is_zero=False
 
     def letters(self):
-        rows = []
-        with open('input.txt') as file:
-            for line in file:
-                rows.append(line.strip())
-        for i in range(len(rows)):
-            for j in range(len(rows[i])):
-                    curr=rows[i][j]
-                    empty=[None]*len(rows)
-                    compl=len(rows)
-                    intcount=0
-                    #zeile auf nur ? checken
-                    for i in range (len(rows)):
-                         if curr[i]=='?':
-                              self.bo=True
-                         else:
-                              self.bo=False
-                              break
-                    #rest checken
+        with open("input.txt") as datei:
+            text = datei.read().strip()
+            for i in range (len(text)):
+                compl=len(text[i])
+                row=list(text[i])
+                for j in range(len(row)):
+                        #zeile auf nur ? checken            
+                        if row[j]=='?':
+                            self.bo=True
+                        else:
+                            self.bo=False
+                            break
+                        
+                
                     
                     
                          
